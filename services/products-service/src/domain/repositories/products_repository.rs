@@ -25,6 +25,7 @@ impl ProductsRepository for PostgresProductsRepository {
     async fn get_products(&self) -> anyhow::Result<Vec<ProductsDto>> {
         let product = ProductsDto {
             id: 0,
+            name: "Pizza 1".to_string(),
         };
         Ok(vec![product])
        /* query!("SELECT * FROM products as products")

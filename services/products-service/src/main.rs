@@ -9,6 +9,7 @@ use tracing::info;
 use tracing_subscriber::EnvFilter;
 use tracing_subscriber::layer::SubscriberExt;
 use tracing_subscriber::util::SubscriberInitExt;
+use crate::domain::services::utils::pizzastore_seed_service::PizzastoreSeedService;
 
 mod api;
 mod di;
@@ -39,13 +40,13 @@ async fn main() -> anyhow::Result<()> {
     let port = config.port;
     let service_register = ServiceRegister::new(pg_pool/*, config.clone()*/);
 
-    // if config.seed {
-    //     info!("seeding enabled, creating test data...");
-    //     PizzaSeedService::new(service_register.clone())
-    //         .seed()
-    //         .await
-    //         .expect("unexpected error occurred while seeding application data");
-    // }
+    if config.seed {
+        info!("seeding enabled, creating test data...");
+        PizzastoreSeedService::new(service_register.clone())
+            .seed()
+            .await
+            .expect("unexpected error occurred while seeding application data");
+    }
 
     info!("migrations successfully ran, initializing axum server...");
     PizzaApplicationController::serve(port, &config.cors_origin, service_register)

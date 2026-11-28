@@ -27,4 +27,8 @@ impl ProductsService for PizzaProductsService {
 
         Ok(products.into_iter().map(ProductsDto::from).collect())
     }
+
+    async fn create_product(&self, name: String) -> Result<ProductsDto, Error> {
+        todo!()
+    }
 }
