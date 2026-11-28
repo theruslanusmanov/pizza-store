@@ -16,6 +16,7 @@ use tower_http::cors::CorsLayer;
 use tower_http::trace::TraceLayer;
 use tracing::info;
 use crate::api::products_api::ProductsRouter;
+use crate::api::users_api::UsersRouter;
 use crate::di::service_register::ServiceRegister;
 use crate::domain::PingResponse;
 
@@ -43,6 +44,7 @@ impl PizzaApplicationController {
 
         let router = Router::new()
             .nest("/api", ProductsRouter::init(service_register.clone()))
+            .nest("/api", UsersRouter::init(service_register.clone()))
             .route("/api/ping", get(Self::ping))
             .route("/metrics", get(move || ready(recorder_handle.render())))
             .layer(

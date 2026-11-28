@@ -1,7 +1,7 @@
-use crate::domain::products::models::ProductsDto;
 use anyhow::Error;
 use async_trait::async_trait;
 use mockall::automock;
+use crate::domain::models::products::models::ProductsDto;
 
 #[automock]
 #[async_trait]

@@ -1,7 +1,7 @@
-use crate::domain::products::models::ProductsDto;
 use async_trait::async_trait;
 use mockall::automock;
 use sqlx::FromRow;
+use crate::domain::models::products::models::ProductsDto;
 
 #[automock]
 #[async_trait]
@@ -12,4 +12,5 @@ pub trait ProductsRepository {
 #[derive(FromRow)]
 pub struct GetProductQuery {
     pub id: i64,
+    pub name: String,
 }

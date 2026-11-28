@@ -1,9 +1,9 @@
-use std::collections::HashMap;
 use serde::{Deserialize, Serialize};
+use std::collections::HashMap;
 
-pub mod products;
 pub mod services;
 pub mod repositories;
+pub mod models;
 
 #[derive(Debug, Deserialize, Serialize)]
 pub struct ApiError {

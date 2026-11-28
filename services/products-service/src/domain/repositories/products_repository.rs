@@ -1,8 +1,8 @@
 use crate::connection_pool::PizzaConnectionPool;
 use crate::core::products_repository::ProductsRepository;
-use crate::domain::products::models::ProductsDto;
+use crate::domain::models::products::models::ProductsDto;
 use async_trait::async_trait;
-use sqlx::{query, query_as, FromRow};
+use sqlx::{FromRow, query_as};
 
 #[derive(FromRow)]
 struct GetProductQuery {

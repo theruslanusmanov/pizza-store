@@ -1,9 +1,9 @@
-use std::sync::Arc;
-use anyhow::Error;
-use async_trait::async_trait;
 use crate::core::products_repository::ProductsRepository;
 use crate::core::products_service::ProductsService;
-use crate::domain::products::models::ProductsDto;
+use crate::domain::models::products::models::ProductsDto;
+use anyhow::Error;
+use async_trait::async_trait;
+use std::sync::Arc;
 
 pub struct PizzaProductsService {
     products_repository: Arc<dyn ProductsRepository + Send + Sync>,

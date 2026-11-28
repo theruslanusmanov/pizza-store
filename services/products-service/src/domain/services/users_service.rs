@@ -1,0 +1,30 @@
+use crate::core::users_repository::UsersRepository;
+use crate::domain::models::users::models::UserDto;
+use anyhow::Error;
+use async_trait::async_trait;
+use std::sync::Arc;
+use crate::core::users_service::UsersService;
+
+pub struct PizzaUsersService {
+    users_repository: Arc<dyn UsersRepository + Send + Sync>,
+}
+
+impl PizzaUsersService {
+    pub fn new(users_repository: Arc<dyn UsersRepository + Send + Sync>) -> Self {
+        Self {
+            users_repository
+        }
+    }
+}
+
+#[async_trait]
+impl UsersService for PizzaUsersService {
+    async fn get_users(&self) -> Result<Vec<UserDto>, Error> {
+        let users = self
+            .users_repository
+            .get_users()
+            .await?;
+
+        Ok(users.into_iter().map(UserDto::from).collect())
+    }
+}
