@@ -104,14 +104,14 @@ command = "./integrations/run-postman-tests.sh"
 dependencies = ["docker-start"]
 
 [tasks.migrate] ## ensure Postgres is running, the container has a bit of warmup time causing migrations to fail
-cwd = "./crates/conduit-infrastructure"
+cwd = "./services/products-service"
 install_crate = "sqlx"
 command = "sqlx"
 args = ["migrate", "run"]
 dependencies = ["postgres"]
 
 [tasks.refresh-schema]
-cwd = "./crates/conduit-infrastructure"
+cwd = "./services/products-service"
 install_crate = "sqlx"
 command = "cargo"
 args = ["sqlx", "prepare"]

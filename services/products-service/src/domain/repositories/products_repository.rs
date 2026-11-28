@@ -2,7 +2,7 @@ use crate::connection_pool::PizzaConnectionPool;
 use crate::core::products_repository::ProductsRepository;
 use crate::domain::products::models::ProductsDto;
 use async_trait::async_trait;
-use sqlx::{FromRow, query};
+use sqlx::{query, query_as, FromRow};
 
 #[derive(FromRow)]
 struct GetProductQuery {
@@ -23,14 +23,15 @@ impl PostgresProductsRepository {
 #[async_trait]
 impl ProductsRepository for PostgresProductsRepository {
     async fn get_products(&self) -> anyhow::Result<Vec<ProductsDto>> {
-        let product = ProductsDto {
-            id: 0,
-            name: "Pizza 1".to_string(),
-        };
-        Ok(vec![product])
-       /* query!("SELECT * FROM products as products")
+        // let product = ProductsDto {
+        //     id: 0,
+        //     name: "Pizza 1".to_string(),
+        // };
+        // Ok(vec![product])
+        let products: Vec<ProductsDto> = query_as!(ProductsDto, "SELECT * FROM products")
             .fetch_all(&self.pool)
-            .await
-            .context("an unexpected error occured retrieving articles")*/
+            .await?;
+
+        Ok(products)
     }
 }
