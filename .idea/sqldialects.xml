@@ -2,6 +2,7 @@
 <project version="4">
   <component name="SqlDialectMappings">
     <file url="file://$PROJECT_DIR$/services/products-service/migrations/20220411052503_initial.sql" dialect="GenericSQL" />
+    <file url="file://$PROJECT_DIR$/services/products-service/migrations/20220617192340_add_cart.sql" dialect="GenericSQL" />
     <file url="file://$PROJECT_DIR$/services/products-service/migrations/20220617192340_add_products.sql" dialect="GenericSQL" />
     <file url="file://$PROJECT_DIR$/services/products-service/queries/get_products.sql" dialect="GenericSQL" />
   </component>
