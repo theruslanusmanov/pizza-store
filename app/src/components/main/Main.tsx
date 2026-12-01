@@ -1,4 +1,5 @@
 import {useEffect, useState} from "react";
+import "./Main.css"
 
 export interface Product {
     id: string,
@@ -23,7 +24,12 @@ export function Main() {
             <h1>Products</h1>
             <ul className="products">
                 {products.map(product => (
-                    <li key={product.id}>{product.name}</li>
+                    <li key={product.id} className="product">
+                        <div className="product__pic"></div>
+                        <div className="product__description">
+                            {product.name}
+                        </div>
+                    </li>
                 ))}
             </ul>
         </>

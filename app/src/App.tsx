@@ -1,7 +1,7 @@
 import './App.css'
 import {Link, Route, Routes} from "react-router";
-import {Main} from "./components/Main.tsx";
-import {Cart} from "./components/Cart.tsx";
+import {Main} from "./components/main/Main.tsx";
+import {Cart} from "./components/cart/Cart.tsx";
 
 function App() {
 

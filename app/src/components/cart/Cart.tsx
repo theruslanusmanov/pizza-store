@@ -1,3 +1,5 @@
+import "./Cart.css";
+
 export function Cart() {
     return (
         <>
