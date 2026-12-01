@@ -1,5 +1,6 @@
 import {useEffect, useState} from "react";
 import "./Main.css"
+import {ProductCard} from "../product/ProductCard.tsx";
 
 export interface Product {
     id: string,
@@ -24,11 +25,8 @@ export function Main() {
             <h1>Products</h1>
             <ul className="products">
                 {products.map(product => (
-                    <li key={product.id} className="product">
-                        <div className="product__pic"></div>
-                        <div className="product__description">
-                            {product.name}
-                        </div>
+                    <li key={product.id}>
+                        <ProductCard product={product}/>
                     </li>
                 ))}
             </ul>
