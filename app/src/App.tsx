@@ -1,23 +1,24 @@
 import './App.css'
+import {Link, Route, Routes} from "react-router";
+import {Main} from "./components/Main.tsx";
+import {Cart} from "./components/Cart.tsx";
 
 function App() {
 
-  return (
-    <>
-      <header>
-        <a href="/">Pizzastore</a>
-        <a href="/cart">Cart</a>
-      </header>
-      <main>
-        <h1>Products</h1>
-        <ul className="products">
-          <li>Pizza 1</li>
-          <li>Pizza 2</li>
-          <li>Pizza 3</li>
-        </ul>
-      </main>
-    </>
-  )
+    return (
+        <>
+            <header>
+                <Link to="/">Pizzastore</Link>
+                <Link to="/cart">Cart</Link>
+            </header>
+            <main>
+                <Routes>
+                    <Route path="/" element={<Main/>}/>
+                    <Route path="/cart" element={<Cart/>}/>
+                </Routes>
+            </main>
+        </>
+    )
 }
 
 export default App
