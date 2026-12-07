@@ -26,7 +26,6 @@ export function Main() {
 
     return (
         <>
-            <h1>Products</h1>
             <ul className="products">
                 <li>
                     <ProductCard product={productTest}/>
