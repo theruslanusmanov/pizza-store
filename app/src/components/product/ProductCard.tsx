@@ -9,6 +9,7 @@ export function ProductCard({product}: {product: Product}) {
                 <div className="product__description">
                     {product.name}
                 </div>
+                <div className="product__price">$100</div>
             </div>
         </>
     )

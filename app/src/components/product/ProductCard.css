@@ -1,19 +1,35 @@
 .product {
-    background-color: #ffffff;
-    width: 240px;
-    height: 400px;
+    background-color: rgb(39, 39, 43);
+    width: 200px;
+    height: 300px;
     border-radius: 12px;
     overflow: hidden;
-    text-align: start;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 12px;
+    gap: 12px;
 }
 
 .product__pic {
-    height: 300px;
-    background-color: darkseagreen;
+    height: 200px;
+    background-image: url(src/assets/pizza.png);
+    background-size: contain;
+    background-position: center;
+    background-repeat: no-repeat;
 }
 
 .product__description {
-    color: black;
+    color: white;
     font-weight: 500;
-    padding: 18px;
+}
+
+.product__price {
+    color: white;
+    font-weight: 700;
+    background-color: black;
+    border-radius: 16px;
+    width: fit-content;
+    padding: 4px 12px;
+    align-self: center;
 }
