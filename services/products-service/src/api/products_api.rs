@@ -10,15 +10,15 @@ pub struct ProductsRouter;
 impl ProductsRouter {
     pub fn init(service_register: ServiceRegister) -> Router {
         Router::new()
-            .route("/products", get(get_products))
+            .route("/products", get(ProductsRouter::get_products))
             .layer(Extension(service_register.products_service))
     }
-}
 
-pub async fn get_products(
-    Extension(products_service): Extension<Arc<dyn ProductsService + Send + Sync>>,
-) -> impl IntoResponse {
-    let products = products_service.get_products().await.unwrap();
+    pub async fn get_products(
+        Extension(products_service): Extension<Arc<dyn ProductsService + Send + Sync>>,
+    ) -> impl IntoResponse {
+        let products = products_service.get_products().await.unwrap();
 
-    Json(products).into_response()
+        Json(products).into_response()
+    }
 }
