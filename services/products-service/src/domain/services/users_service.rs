@@ -7,6 +7,8 @@ use crate::core::users_service::UsersService;
 
 pub struct PizzaUsersService {
     users_repository: Arc<dyn UsersRepository + Send + Sync>,
+    security_service: Arc<dyn SecurityService + Send + Sync>,
+    token_service: Arc<dyn TokenService + Send + Sync>,
 }
 
 impl PizzaUsersService {
