@@ -12,9 +12,15 @@ pub struct PizzaUsersService {
 }
 
 impl PizzaUsersService {
-    pub fn new(users_repository: Arc<dyn UsersRepository + Send + Sync>) -> Self {
+    pub fn new(
+        users_repository: Arc<dyn UsersRepository + Send + Sync>,
+        security_service: Arc<dyn UsersRepository + Send + Sync>,
+        token_service: Arc<dyn UsersRepository + Send + Sync>,
+    ) -> Self {
         Self {
-            users_repository
+            users_repository,
+            security_service,
+            token_service,
         }
     }
 }
