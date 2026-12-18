@@ -4,6 +4,7 @@ use axum::routing::{get, post};
 use axum::{Extension, Json, Router};
 use std::sync::Arc;
 use tracing::info;
+use crate::api::extractors::validation_extractor::ValidationExtractor;
 use crate::core::users_service::UsersService;
 
 pub struct UsersRouter;
@@ -34,7 +35,7 @@ impl UsersRouter {
 
     pub async fn login_user_endpoint(
         ValidationExtractor(request): ValidationExtractor<LoginUserRequest>,
-        Extension(users_service): Extension<DynUsersService>,
+        Extension(users_service): Extension<dyn UsersService + Send + Sync>,
     ) -> Result<Json<UserAuthenicationResponse>> {
         info!(
             "recieved request to login user {:?}",
@@ -45,7 +46,7 @@ impl UsersRouter {
 
         Ok(Json(UserAuthenicationResponse { user: created_user }))
     }
-
+``
     pub async fn get_users(
         Extension(users_service): Extension<Arc<dyn UsersService + Send + Sync>>,
     ) -> impl IntoResponse {
