@@ -35,4 +35,16 @@ impl UsersService for PizzaUsersService {
 
         Ok(users.into_iter().map(UserDto::from).collect())
     }
+
+    async fn login_user(&self, request: LoginUserDto) -> Result<UserDto> {
+        todo!()
+    }
+
+    async fn get_current_user(&self, user_id: i64) -> Result<UserDto> {
+        todo!()
+    }
+
+    async fn updated_user(&self, user_id: i64, request: UpdateUserDto) -> Result<UserDto> {
+        todo!()
+    }
 }
