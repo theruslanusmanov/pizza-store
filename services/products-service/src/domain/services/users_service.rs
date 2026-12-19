@@ -1,5 +1,5 @@
 use crate::core::users_repository::UsersRepository;
-use crate::domain::models::users::models::UserDto;
+use crate::domain::models::users::models::{LoginUserDto, UpdateUserDto, UserDto};
 use anyhow::Error;
 use async_trait::async_trait;
 use std::sync::Arc;
@@ -36,15 +36,15 @@ impl UsersService for PizzaUsersService {
         Ok(users.into_iter().map(UserDto::from).collect())
     }
 
-    async fn login_user(&self, request: LoginUserDto) -> Result<UserDto> {
+    async fn login_user(&self, request: LoginUserDto) -> Result<UserDto, Error> {
         todo!()
     }
 
-    async fn get_current_user(&self, user_id: i64) -> Result<UserDto> {
+    async fn get_current_user(&self, user_id: i64) -> Result<UserDto, Error> {
         todo!()
     }
 
-    async fn updated_user(&self, user_id: i64, request: UpdateUserDto) -> Result<UserDto> {
+    async fn updated_user(&self, user_id: i64, request: UpdateUserDto) -> Result<UserDto, Error> {
         todo!()
     }
 }
