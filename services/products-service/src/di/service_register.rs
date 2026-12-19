@@ -16,6 +16,7 @@ use tracing::info;
 use crate::config::AppConfig;
 use crate::core::utils::security_service::DynSecurityService;
 use crate::core::utils::token_service::DynTokenService;
+use crate::domain::services::utils::argon_security_service::ArgonSecurityService;
 use crate::domain::services::utils::jwt_service::JwtService;
 
 #[derive(Clone)]
