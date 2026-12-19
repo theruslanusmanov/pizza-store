@@ -4,4 +4,4 @@ pub mod users_repository;
 pub mod users_service;
 pub mod cart_repository;
 pub mod cart_service;
-mod utils;
+pub mod utils;

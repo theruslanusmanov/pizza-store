@@ -1,1 +1,1 @@
-mod security_service;
+pub mod security_service;

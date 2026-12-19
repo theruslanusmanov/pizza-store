@@ -4,6 +4,7 @@ use anyhow::Error;
 use async_trait::async_trait;
 use std::sync::Arc;
 use crate::core::users_service::UsersService;
+use crate::core::utils::security_service::SecurityService;
 
 pub struct PizzaUsersService {
     users_repository: Arc<dyn UsersRepository + Send + Sync>,
