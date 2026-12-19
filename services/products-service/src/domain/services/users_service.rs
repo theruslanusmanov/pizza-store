@@ -4,7 +4,8 @@ use anyhow::Error;
 use async_trait::async_trait;
 use std::sync::Arc;
 use crate::core::users_service::UsersService;
-use crate::core::utils::security_service::SecurityService;
+use crate::core::utils::security_service::{DynSecurityService, SecurityService};
+use crate::core::utils::token_service::{DynTokenService, TokenService};
 
 pub struct PizzaUsersService {
     users_repository: Arc<dyn UsersRepository + Send + Sync>,
@@ -15,8 +16,8 @@ pub struct PizzaUsersService {
 impl PizzaUsersService {
     pub fn new(
         users_repository: Arc<dyn UsersRepository + Send + Sync>,
-        security_service: Arc<dyn UsersRepository + Send + Sync>,
-        token_service: Arc<dyn UsersRepository + Send + Sync>,
+        security_service: DynSecurityService,
+        token_service: DynTokenService,
     ) -> Self {
         Self {
             users_repository,
