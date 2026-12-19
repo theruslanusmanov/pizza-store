@@ -1,3 +1,4 @@
+use anyhow::Error;
 use async_trait::async_trait;
 use axum::extract::{FromRequest, RequestParts};
 use axum::{BoxError, Json};
@@ -15,9 +16,9 @@ where
     B::Data: Send,
     B::Error: Into<BoxError>,
 {
-    type Rejection = Error;
+    type Rejection = String;
 
-    async fn from_request(request: &mut RequestParts<B>) -> Result<Self, Self::Rejection> {
+    async fn from_request(request: &mut RequestParts<B>) -> Result<Self, Error> {
         let Json(value) = Json::<T>::from_request(request).await?;
         value.validate()?;
         Ok(ValidationExtractor(value))
