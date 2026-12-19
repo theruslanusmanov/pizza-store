@@ -4,8 +4,10 @@ use axum::routing::{get, post};
 use axum::{Extension, Json, Router};
 use std::sync::Arc;
 use tracing::info;
+use anyhow::Error;
 use crate::api::extractors::validation_extractor::ValidationExtractor;
 use crate::core::users_service::UsersService;
+use crate::domain::models::users::models::{LoginUserRequest, RegisterUserRequest, UserAuthenticationResponse};
 
 pub struct UsersRouter;
 
@@ -21,7 +23,7 @@ impl UsersRouter {
     pub async fn register_user_endpoint(
         ValidationExtractor(request): ValidationExtractor<RegisterUserRequest>,
         Extension(users_service): Extension<Arc<dyn UsersService>>,
-    ) -> Result<Json<UserAuthenticationResponse>> {
+    ) -> Result<Json<UserAuthenticationResponse>, Error> {
         info!(
             "recieved request to create user {:?}/{:?}",
             request.user.email.as_ref().unwrap(),
@@ -30,13 +32,13 @@ impl UsersRouter {
 
         let created_user = users_service.register_user(request.user).await?;
 
-        Ok(Json(UserAuthenicationResponse { user: created_user }))
+        Ok(Json(UserAuthenticationResponse { user: created_user }))
     }
 
     pub async fn login_user_endpoint(
         ValidationExtractor(request): ValidationExtractor<LoginUserRequest>,
-        Extension(users_service): Extension<dyn UsersService + Send + Sync>,
-    ) -> Result<Json<UserAuthenicationResponse>> {
+        Extension(users_service): Extension<Arc<dyn UsersService + Send + Sync>>,
+    ) -> Result<Json<UserAuthenticationResponse>,  Error> {
         info!(
             "recieved request to login user {:?}",
             request.user.email.as_ref().unwrap()
@@ -44,9 +46,9 @@ impl UsersRouter {
 
         let created_user = users_service.login_user(request.user).await?;
 
-        Ok(Json(UserAuthenicationResponse { user: created_user }))
+        Ok(Json(UserAuthenticationResponse { user: created_user }))
     }
-``
+
     pub async fn get_users(
         Extension(users_service): Extension<Arc<dyn UsersService + Send + Sync>>,
     ) -> impl IntoResponse {
