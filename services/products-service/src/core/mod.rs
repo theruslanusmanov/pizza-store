@@ -5,3 +5,4 @@ pub mod users_service;
 pub mod cart_repository;
 pub mod cart_service;
 pub mod utils;
+pub mod errors;

@@ -4,6 +4,7 @@ use std::collections::HashMap;
 pub mod services;
 pub mod repositories;
 pub mod models;
+mod api_error;
 
 #[derive(Debug, Deserialize, Serialize)]
 pub struct ApiError {
