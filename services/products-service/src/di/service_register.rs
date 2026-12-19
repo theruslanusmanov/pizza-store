@@ -12,16 +12,22 @@ use crate::domain::services::cart_service::PizzaCartService;
 use crate::domain::services::products_service::PizzaProductsService;
 use crate::domain::services::users_service::PizzaUsersService;
 use std::sync::Arc;
+use crate::core::utils::token_service::DynTokenService;
 
 #[derive(Clone)]
 pub struct ServiceRegister {
     pub products_service: Arc<dyn ProductsService + Send + Sync>,
     pub users_service: Arc<dyn UsersService + Send + Sync>,
     pub cart_service: Arc<dyn CartService + Send + Sync>,
+    pub token_service: DynTokenService,
 }
 
 impl ServiceRegister {
     pub fn new(pool: PizzaConnectionPool /*, config: Arc<AppConfig>*/) -> Self {
+        info!("initializing utility services...");
+        let security_service = Arc::new(ArgonSecurityService::new(config.clone())) as DynSecurityService;
+        let token_service = Arc::new(JwtService::new(config)) as DynTokenService;
+
         let products_repository = Arc::new(PostgresProductsRepository::new(pool.clone()))
             as Arc<dyn ProductsRepository + Send + Sync>;
         let products_service = Arc::new(PizzaProductsService::new(products_repository.clone()))
@@ -40,6 +46,7 @@ impl ServiceRegister {
         ServiceRegister {
             products_service,
             users_service,
+            token_service,
             cart_service,
         }
     }

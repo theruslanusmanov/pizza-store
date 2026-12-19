@@ -1,14 +1,17 @@
-use crate::domain::models::users::models::UserDto;
+use std::sync::Arc;
+use crate::domain::models::users::models::{RegisterUserDto, UserDto};
 use crate::domain::models::users::models::UpdateUserDto;
 use crate::domain::models::users::models::LoginUserDto;
 use anyhow::Error;
 use async_trait::async_trait;
 use mockall::automock;
 
+pub type DynUsersService = Arc<dyn UsersService + Send + Sync>;
+
 #[automock]
 #[async_trait]
 pub trait UsersService {
-    async fn get_users(&self) -> Result<Vec<UserDto>, Error>;
+    async fn register_user(&self, request: RegisterUserDto) -> Result<UserDto, Error>;
 
     async fn login_user(&self, request: LoginUserDto) -> Result<UserDto, Error>;
 

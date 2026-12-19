@@ -1,12 +1,12 @@
 use crate::di::service_register::ServiceRegister;
 use axum::response::IntoResponse;
-use axum::routing::{get, post};
+use axum::routing::{get, post, put};
 use axum::{Extension, Json, Router};
 use std::sync::Arc;
 use tracing::info;
 use anyhow::Error;
 use crate::api::extractors::validation_extractor::ValidationExtractor;
-use crate::core::users_service::UsersService;
+use crate::core::users_service::{DynUsersService, UsersService};
 use crate::domain::models::users::models::{LoginUserRequest, RegisterUserRequest, UserAuthenticationResponse};
 
 pub struct UsersRouter;
@@ -15,14 +15,16 @@ impl UsersRouter {
     pub fn init(service_register: ServiceRegister) -> Router {
         Router::new()
             .route("/users", post(UsersRouter::register_user_endpoint))
-            .route("/users", get(UsersRouter::get_users))
-            .route("/user/login", post(UsersRouter::login_user_endpoint))
+            .route("/users/login", post(UsersRouter::login_user_endpoint))
+            .route("/user", get(UsersRouter::get_current_user_endpoint))
+            .route("/user", put(UsersRouter::update_user_endpoint))
             .layer(Extension(service_register.users_service))
+            .layer(Extension(service_register.token_service))
     }
 
     pub async fn register_user_endpoint(
         ValidationExtractor(request): ValidationExtractor<RegisterUserRequest>,
-        Extension(users_service): Extension<Arc<dyn UsersService>>,
+        Extension(users_service): Extension<DynUsersService>,
     ) -> Result<Json<UserAuthenticationResponse>, Error> {
         info!(
             "recieved request to create user {:?}/{:?}",
@@ -37,7 +39,7 @@ impl UsersRouter {
 
     pub async fn login_user_endpoint(
         ValidationExtractor(request): ValidationExtractor<LoginUserRequest>,
-        Extension(users_service): Extension<Arc<dyn UsersService + Send + Sync>>,
+        Extension(users_service): Extension<DynUsersService>,
     ) -> Result<Json<UserAuthenticationResponse>,  Error> {
         info!(
             "recieved request to login user {:?}",
@@ -49,12 +51,27 @@ impl UsersRouter {
         Ok(Json(UserAuthenticationResponse { user: created_user }))
     }
 
-    pub async fn get_users(
-        Extension(users_service): Extension<Arc<dyn UsersService + Send + Sync>>,
-    ) -> impl IntoResponse {
-        let users = users_service.get_users().await.unwrap();
+    pub async fn get_current_user_endpoint(
+        RequiredAuthentication(user_id): RequiredAuthentication,
+        Extension(users_service): Extension<DynUsersService>,
+    ) -> ConduitResult<Json<UserAuthenicationResponse>> {
+        info!("recieved request to retrieve current user");
 
-        Json(users).into_response()
+        let current_user = users_service.get_current_user(user_id).await?;
+
+        Ok(Json(UserAuthenicationResponse { user: current_user }))
+    }
+
+    pub async fn update_user_endpoint(
+        RequiredAuthentication(user_id): RequiredAuthentication,
+        Extension(users_service): Extension<DynUsersService>,
+        Json(request): Json<UpdateUserRequest>,
+    ) -> ConduitResult<Json<UserAuthenicationResponse>> {
+        info!("recieved request to update user {:?}", user_id);
+
+        let updated_user = users_service.updated_user(user_id, request.user).await?;
+
+        Ok(Json(UserAuthenicationResponse { user: updated_user }))
     }
 }
 
