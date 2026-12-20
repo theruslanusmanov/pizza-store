@@ -1,6 +1,5 @@
 use crate::connection_pool::PizzaConnectionPool;
 use crate::core::users_repository::{UserEntity, UsersRepository};
-use crate::domain::models::users::models::UserDto;
 use async_trait::async_trait;
 use sqlx::{FromRow, query_as};
 
