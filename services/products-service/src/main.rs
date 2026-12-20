@@ -38,7 +38,7 @@ async fn main() -> anyhow::Result<()> {
 
 
     let port = config.port;
-    let service_register = ServiceRegister::new(pg_pool/*, config.clone()*/);
+    let service_register = ServiceRegister::new(pg_pool, config.clone());
 
     if config.seed {
         info!("seeding enabled, creating test data...");
