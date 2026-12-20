@@ -22,7 +22,7 @@ where
             .await
             .map_err(|err| ConduitError::InternalServerErrorWithContext(err.to_string()))?;
 
-        if let Some(authorization_header) = request.headers().get(AUTHORIZATION) {
+        if let Some(authorization_header) = request.headers().get(AUTHORIZATION.as_str()) {
             let header_value = authorization_header.to_str().map_err(|_| ConduitError::Unauthorized)?;
 
             if !header_value.contains("Token") {

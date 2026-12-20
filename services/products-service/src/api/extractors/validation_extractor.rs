@@ -1,6 +1,7 @@
 use async_trait::async_trait;
 use axum::extract::{FromRequest, RequestParts};
 use axum::{BoxError, Json};
+use axum::body::HttpBody;
 use serde::de::DeserializeOwned;
 use validator::Validate;
 use crate::core::errors::ConduitError;
@@ -12,7 +13,7 @@ pub struct ValidationExtractor<T>(pub T);
 impl<T, B> FromRequest<B> for ValidationExtractor<T>
 where
     T: DeserializeOwned + Validate,
-    B: http_body::Body + Send,
+    B: HttpBody + Send,
     B::Data: Send,
     B::Error: Into<BoxError>,
 {
