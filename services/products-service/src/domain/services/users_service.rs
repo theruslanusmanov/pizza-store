@@ -1,10 +1,9 @@
 use crate::core::users_repository::UsersRepository;
-use crate::domain::models::users::models::{LoginUserDto, RegisterUserDto, UpdateUserDto, UserDto};
-use anyhow::Error;
+use crate::domain::models::users::requests::{LoginUserDto, RegisterUserDto, UpdateUserDto, UserDto};
 use async_trait::async_trait;
 use std::sync::Arc;
 use tracing::{error, info};
-use crate::core::errors::ConduitError;
+use crate::core::errors::{ConduitError, ConduitResult};
 use crate::core::users_service::UsersService;
 use crate::core::utils::security_service::{DynSecurityService, SecurityService};
 use crate::core::utils::token_service::{DynTokenService, TokenService};
@@ -31,7 +30,7 @@ impl PizzaUsersService {
 
 #[async_trait]
 impl UsersService for PizzaUsersService {
-    async fn register_user(&self, request: RegisterUserDto) -> Result<UserDto, Error> {
+    async fn register_user(&self, request: RegisterUserDto) -> ConduitResult<UserDto> {
         let email = request.email.unwrap();
         let username = request.username.unwrap();
         let password = request.password.unwrap();
@@ -58,7 +57,7 @@ impl UsersService for PizzaUsersService {
         Ok(created_user.into_dto(token))
     }
 
-    async fn login_user(&self, request: LoginUserDto) -> Result<UserDto, Error> {
+    async fn login_user(&self, request: LoginUserDto) -> ConduitResult<UserDto> {
         let email = request.email.unwrap();
         let attempted_password = request.password.unwrap();
 
@@ -87,7 +86,7 @@ impl UsersService for PizzaUsersService {
         Ok(user.into_dto(token))
     }
 
-    async fn get_current_user(&self, user_id: i64) -> Result<UserDto, Error> {
+    async fn get_current_user(&self, user_id: i64) -> ConduitResult<UserDto> {
         info!("retrieving user {:?}", user_id);
         let user = self.repository.get_user_by_id(user_id).await?;
 
@@ -97,7 +96,7 @@ impl UsersService for PizzaUsersService {
         Ok(user.into_dto(token))
     }
 
-    async fn updated_user(&self, user_id: i64, request: UpdateUserDto) -> Result<UserDto, Error> {
+    async fn updated_user(&self, user_id: i64, request: UpdateUserDto) -> ConduitResult<UserDto> {
         info!("retrieving user {:?}", user_id);
         let user = self.repository.get_user_by_id(user_id).await?;
 

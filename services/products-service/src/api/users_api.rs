@@ -5,9 +5,12 @@ use axum::{Extension, Json, Router};
 use std::sync::Arc;
 use tracing::info;
 use anyhow::Error;
+use crate::api::extractors::required_authentication_extractor::RequiredAuthentication;
 use crate::api::extractors::validation_extractor::ValidationExtractor;
+use crate::core::errors::ConduitResult;
 use crate::core::users_service::{DynUsersService, UsersService};
-use crate::domain::models::users::models::{LoginUserRequest, RegisterUserRequest, UserAuthenticationResponse};
+use crate::domain::models::users::requests::{LoginUserRequest, RegisterUserRequest, UpdateUserRequest};
+use crate::domain::models::users::responses::UserAuthenticationResponse;
 
 pub struct UsersRouter;
 
@@ -54,24 +57,24 @@ impl UsersRouter {
     pub async fn get_current_user_endpoint(
         RequiredAuthentication(user_id): RequiredAuthentication,
         Extension(users_service): Extension<DynUsersService>,
-    ) -> ConduitResult<Json<UserAuthenicationResponse>> {
+    ) -> ConduitResult<Json<UserAuthenticationResponse>> {
         info!("recieved request to retrieve current user");
 
         let current_user = users_service.get_current_user(user_id).await?;
 
-        Ok(Json(UserAuthenicationResponse { user: current_user }))
+        Ok(Json(UserAuthenticationResponse { user: current_user }))
     }
 
     pub async fn update_user_endpoint(
         RequiredAuthentication(user_id): RequiredAuthentication,
         Extension(users_service): Extension<DynUsersService>,
         Json(request): Json<UpdateUserRequest>,
-    ) -> ConduitResult<Json<UserAuthenicationResponse>> {
+    ) -> ConduitResult<Json<UserAuthenticationResponse>> {
         info!("recieved request to update user {:?}", user_id);
 
         let updated_user = users_service.updated_user(user_id, request.user).await?;
 
-        Ok(Json(UserAuthenicationResponse { user: updated_user }))
+        Ok(Json(UserAuthenticationResponse { user: updated_user }))
     }
 }
 

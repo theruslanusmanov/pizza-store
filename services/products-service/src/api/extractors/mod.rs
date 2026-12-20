@@ -1,1 +1,2 @@
 pub mod validation_extractor;
+pub mod required_authentication_extractor;

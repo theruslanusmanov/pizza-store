@@ -40,7 +40,11 @@ impl ServiceRegister {
 
         let users_repository = Arc::new(PostgresUsersRepository::new(pool.clone()))
             as Arc<dyn UsersRepository + Send + Sync>;
-        let users_service = Arc::new(PizzaUsersService::new(users_repository.clone()))
+        let users_service = Arc::new(PizzaUsersService::new(
+            users_repository.clone(),
+            security_service,
+            token_service.clone(),
+        ))
             as Arc<dyn UsersService + Send + Sync>;
 
         let cart_repository = Arc::new(PostgresCartRepository::new(pool.clone()))
