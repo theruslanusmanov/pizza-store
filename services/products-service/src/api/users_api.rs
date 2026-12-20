@@ -28,7 +28,7 @@ impl UsersRouter {
     pub async fn register_user_endpoint(
         ValidationExtractor(request): ValidationExtractor<RegisterUserRequest>,
         Extension(users_service): Extension<DynUsersService>,
-    ) -> Result<Json<UserAuthenticationResponse>, Error> {
+    ) -> ConduitResult<Json<UserAuthenticationResponse>> {
         info!(
             "recieved request to create user {:?}/{:?}",
             request.user.email.as_ref().unwrap(),
@@ -43,7 +43,7 @@ impl UsersRouter {
     pub async fn login_user_endpoint(
         ValidationExtractor(request): ValidationExtractor<LoginUserRequest>,
         Extension(users_service): Extension<DynUsersService>,
-    ) -> Result<Json<UserAuthenticationResponse>,  Error> {
+    ) -> ConduitResult<Json<UserAuthenticationResponse>> {
         info!(
             "recieved request to login user {:?}",
             request.user.email.as_ref().unwrap()
