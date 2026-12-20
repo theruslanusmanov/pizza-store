@@ -5,7 +5,7 @@ use async_trait::async_trait;
 use sqlx::{FromRow, query_as};
 
 #[derive(FromRow)]
-struct GetCartuery {
+struct GetCartQuery {
     pub id: i64,
 }
 
