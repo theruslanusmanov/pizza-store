@@ -1,14 +1,11 @@
 use crate::di::service_register::ServiceRegister;
-use axum::response::IntoResponse;
 use axum::routing::{get, post, put};
 use axum::{Extension, Json, Router};
-use std::sync::Arc;
 use tracing::info;
-use anyhow::Error;
 use crate::api::extractors::required_authentication_extractor::RequiredAuthentication;
 use crate::api::extractors::validation_extractor::ValidationExtractor;
 use crate::core::errors::ConduitResult;
-use crate::core::users_service::{DynUsersService, UsersService};
+use crate::core::users_service::{DynUsersService};
 use crate::domain::models::users::requests::{LoginUserRequest, RegisterUserRequest, UpdateUserRequest};
 use crate::domain::models::users::responses::UserAuthenticationResponse;
 

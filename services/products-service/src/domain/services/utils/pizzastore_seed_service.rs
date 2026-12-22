@@ -4,7 +4,6 @@ use tracing::info;
 
 use crate::core::products_service::ProductsService;
 use crate::di::service_register::ServiceRegister;
-use crate::domain::models::products::models::ProductsDto;
 
 lazy_static! {
     static ref TEST_USER_1_USERNAME: &'static str = "testuser1";

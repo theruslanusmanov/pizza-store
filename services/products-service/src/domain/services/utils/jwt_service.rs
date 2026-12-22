@@ -1,5 +1,5 @@
 use crate::config::AppConfig;
-use crate::core::errors::{ConduitError, ConduitResult};
+use crate::core::errors::{ConduitError};
 use crate::core::utils::token_service::TokenService;
 use anyhow::Error;
 use jsonwebtoken::{encode, Algorithm, DecodingKey, EncodingKey, Header, Validation, decode};

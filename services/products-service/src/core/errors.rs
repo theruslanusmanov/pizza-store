@@ -5,7 +5,6 @@ use axum::response::Response;
 use axum::{http::StatusCode, response::IntoResponse, Json};
 use serde_json::json;
 use thiserror::Error;
-use tracing::log::error;
 use validator::{ValidationErrors, ValidationErrorsKind};
 use crate::domain::ApiError;
 
