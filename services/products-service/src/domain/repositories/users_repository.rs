@@ -1,3 +1,4 @@
+use anyhow::Context;
 use crate::connection_pool::PizzaConnectionPool;
 use crate::core::users_repository::{UserEntity, UsersRepository};
 use async_trait::async_trait;
@@ -32,13 +33,9 @@ impl UsersRepository for PostgresUsersRepository {
             UserEntity,
             r#"
         select id,
-               created_at,
-               updated_at,
                username,
                email,
-               password,
-               bio,
-               image
+               password
         from users
         where email = $1::varchar
         or username = $2::varchar"#,
@@ -54,8 +51,8 @@ impl UsersRepository for PostgresUsersRepository {
         query_as!(
             UserEntity,
             r#"
-        insert into users (created_at, updated_at, username, email, password, bio, image)
-        values (current_timestamp, current_timestamp, $1::varchar, $2::varchar, $3::varchar, '', '')
+        insert into users (username, email, password)
+        values ($1::varchar, $2::varchar, $3::varchar)
         returning *
             "#,
             username,
@@ -118,8 +115,8 @@ impl UsersRepository for PostgresUsersRepository {
         email: String,
         username: String,
         password: String,
-        bio: String,
-        image: String,
+       /* bio: String,
+        image: String,*/
     ) -> anyhow::Result<UserEntity> {
         query_as!(
             UserEntity,
@@ -128,18 +125,13 @@ impl UsersRepository for PostgresUsersRepository {
         set
             username = $1::varchar,
             email = $2::varchar,
-            password = $3::varchar,
-            bio = $4::varchar,
-            image = $5::varchar,
-            updated_at = current_timestamp
-        where id = $6
+            password = $3::varchar
+        where id = $4
         returning *
             "#,
             username,
             email,
             password,
-            bio,
-            image,
             id
         )
             .fetch_one(&self.pool)

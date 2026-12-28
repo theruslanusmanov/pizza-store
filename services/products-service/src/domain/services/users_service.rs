@@ -102,8 +102,8 @@ impl UsersService for PizzaUsersService {
 
         let updated_email = request.email.unwrap_or(user.email);
         let updated_username = request.username.unwrap_or(user.username);
-        let updated_bio = request.bio.unwrap_or(user.bio);
-        let updated_image = request.image.unwrap_or(user.image);
+        // let updated_bio = request.bio.unwrap_or(user.bio);
+        // let updated_image = request.image.unwrap_or(user.image);
         let mut updated_hashed_password = user.password;
 
         // if the password is included on the request, hash it and update the stored password
@@ -121,8 +121,8 @@ impl UsersService for PizzaUsersService {
                 updated_email.clone(),
                 updated_username,
                 updated_hashed_password,
-                updated_bio,
-                updated_image,
+                // updated_bio,
+                // updated_image,
             )
             .await?;
 

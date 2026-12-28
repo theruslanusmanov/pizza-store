@@ -23,8 +23,8 @@ impl UserAuthenticationResponse {
                 id,
                 username,
                 email,
-                bio,
-                image,
+                // bio,
+                // image,
                 token,
             },
         }
