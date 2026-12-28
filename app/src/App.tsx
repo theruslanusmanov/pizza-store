@@ -2,6 +2,7 @@ import './App.css'
 import {Link, Route, Routes} from "react-router";
 import {Main} from "./components/main/Main.tsx";
 import {Cart} from "./components/cart/Cart.tsx";
+import {Login} from "./components/login/Login.tsx";
 
 function App() {
 
@@ -40,6 +41,7 @@ function App() {
                 <Routes>
                     <Route path="/" element={<Main/>}/>
                     <Route path="/cart" element={<Cart/>}/>
+                    <Route path="/login" element={<Login/>}/>
                 </Routes>
             </main>
         </>
