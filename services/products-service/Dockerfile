@@ -25,7 +25,7 @@ RUN --mount=type=cache,target=/app/target \
     objcopy --compress-debug-sections target/release/products-service ./products-service
 
 # stage two - we'll utilize a second container to run our built binary from our first container - slim containers!
-FROM ubuntu:26.04 as deploy
+FROM ubuntu:26.04 AS deploy
 
 RUN set -eux; \
     export DEBIAN_FRONTEND=noninteractive; \

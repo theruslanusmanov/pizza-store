@@ -14,8 +14,8 @@ impl UserAuthenticationResponse {
         // unfortunately, while our implementation returns thes optional fields as empty strings,
         // the realworld demo API enables nullable serializing by default, so we have to wrap these
         // strings as `Option` option values for now
-        bio: Option<String>,
-        image: Option<String>,
+        // bio: Option<String>,
+        // image: Option<String>,
         token: String,
     ) -> Self {
         UserAuthenticationResponse {

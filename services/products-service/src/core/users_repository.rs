@@ -1,10 +1,8 @@
-use std::time::SystemTime;
+use crate::domain::models::profiles::ProfileDto;
+use crate::domain::models::users::requests::UserDto;
 use async_trait::async_trait;
 use mockall::automock;
 use sqlx::FromRow;
-use time::OffsetDateTime;
-use crate::domain::models::profiles::ProfileDto;
-use crate::domain::models::users::requests::UserDto;
 
 #[automock]
 #[async_trait]
