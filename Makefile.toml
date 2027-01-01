@@ -24,7 +24,6 @@ args = ["serve"]
 command = "docker"
 args = [
     "compose",
-    "-f", "./deploy/docker-compose.postgres.yml",
     "-f", "./deploy/docker-compose.services.yml",
     "up",
     "--build"
@@ -34,7 +33,6 @@ args = [
 command = "docker"
 args = [
     "compose",
-    "-f", "./deploy/docker-compose.postgres.yml",
     "-f", "./deploy/docker-compose.services.yml",
     "start"
 ]
@@ -43,7 +41,7 @@ args = [
 command = "docker"
 args = [
     "compose",
-    "-f", "./deploy/docker-compose.postgres.yml",
+    "-f", "./deploy/docker-compose.services.yml",
     "start"
 ]
 
